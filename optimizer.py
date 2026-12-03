@@ -127,7 +127,7 @@ def optimize(payload, solver=ortools_routes, router_factory=Valhalla):
         truck = {key:number(payload.get(key, TRUCK_DEFAULTS[key]), key, *limits) for key,limits in TRUCK_RANGES.items()}
         if truck['axle_count'] != int(truck['axle_count']): raise InputError('Nombre d’essieux : entier attendu.')
         truck['axle_count'] = int(truck['axle_count'])
-        if truck['weight'] <= capacity: raise InputError('Le poids total en charge doit dépasser la charge utile.')
+        #if truck['weight'] <= capacity: raise InputError('Le poids total en charge doit dépasser la charge utile.')
         router = router_factory(truck)
         matrix, time_matrix = router.matrix(nodes)
     else:
