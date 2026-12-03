@@ -1,0 +1,27 @@
+services:
+  valhalla:
+    image: ghcr.io/valhalla/valhalla-scripted:latest
+    ports:
+      - '127.0.0.1:8002:8002'
+    environment:
+      tile_urls: https://download.geofabrik.de/africa/morocco-latest.osm.pbf
+      server_threads: '2'
+      use_tiles_ignore_pbf: 'True'
+      build_elevation: 'False'
+      build_transit: 'False'
+      serve_tiles: 'True'
+    volumes:
+      - valhalla-data:/custom_files
+    restart: unless-stopped
+  app:
+    profiles: ['full']
+    build: .
+    environment:
+      VALHALLA_URL: http://valhalla:8002
+      PORT: '8000'
+    ports:
+      - '127.0.0.1:8000:8000'
+    depends_on:
+      - valhalla
+volumes:
+  valhalla-data:
