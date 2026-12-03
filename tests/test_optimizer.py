@@ -10,7 +10,7 @@ def point(name, load, priority=2, lat=33.58, lon=-7.6):
 
 class OptimizerTests(unittest.TestCase):
     def run_case(self, rows, capacity=14, solver=fallback):
-        return optimize({**DEFAULTS,'routing_mode':'haversine','capacity':capacity,'rows':rows}, solver=solver)
+        return optimize({**DEFAULTS,'routing_mode':'haversine','capacity':capacity,'priority_mode':'strict','rows':rows}, solver=solver)
     def test_example(self):
         r=self.run_case(example()); self.assertAlmostEqual(r['total_tonnage'],26.1)
         self.assertEqual(sum(len(t['steps'])-2 for t in r['trips']),12)
